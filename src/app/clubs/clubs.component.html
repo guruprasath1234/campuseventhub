@@ -1,0 +1,112 @@
+<div class="clubs-root">
+    <!-- Navigation -->
+    <header class="nav">
+        <div class="nav-left">
+            <div class="logo-circle">CE</div>
+            <div class="logo-text">
+                <span class="logo-title">Campus Event Hub</span>
+                <span class="logo-subtitle">Your events. One platform.</span>
+            </div>
+        </div>
+        <nav class="nav-links">
+            <a routerLink="/" class="nav-link">Home</a>
+            <a routerLink="/events" class="nav-link">Events</a>
+            <a routerLink="/clubs" class="nav-link active">Clubs</a>
+            <a routerLink="/about" class="nav-link">About</a>
+        </nav>
+        <div class="nav-actions">
+            <a routerLink="/login" class="btn btn-ghost">Log in</a>
+            <a routerLink="/register" class="btn btn-primary">Sign up</a>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="clubs-hero">
+        <h1>Campus Clubs & Organizations</h1>
+        <p class="hero-subtitle">Join a community, build skills, and make lasting connections</p>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <span class="hero-stat-value">{{ clubs.length }}</span>
+                <span class="hero-stat-label">Active Clubs</span>
+            </div>
+            <div class="hero-stat">
+                <span class="hero-stat-value">1.5k+</span>
+                <span class="hero-stat-label">Total Members</span>
+            </div>
+            <div class="hero-stat">
+                <span class="hero-stat-value">120+</span>
+                <span class="hero-stat-label">Events / Year</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category filters -->
+    <section class="categories-section">
+        <div class="categories-row">
+            @for (cat of categories; track cat) {
+            <button class="category-pill" [class.active]="selectedCategory === cat" (click)="selectCategory(cat)">
+                {{ cat }}
+            </button>
+            }
+        </div>
+    </section>
+
+    <!-- Clubs grid -->
+    <section class="clubs-section">
+        <div class="section-header">
+            <h2 class="section-title">
+                @if (selectedCategory === 'All') { All Clubs } @else { {{ selectedCategory }} Clubs }
+            </h2>
+            <span class="club-count">{{ filteredClubs.length }} clubs</span>
+        </div>
+
+        <div class="clubs-grid">
+            @for (club of filteredClubs; track club.name) {
+            <article class="club-card">
+                <div class="card-top">
+                    <div class="club-icon" [style.background]="club.color + '18'" [style.color]="club.color">
+                        {{ club.icon }}
+                    </div>
+                    <span class="club-category">{{ club.category }}</span>
+                </div>
+                <h3 class="club-name">{{ club.name }}</h3>
+                <p class="club-description">{{ club.description }}</p>
+                <div class="club-stats">
+                    <div class="club-stat">
+                        <span class="stat-num">{{ club.members }}</span>
+                        <span class="stat-lbl">Members</span>
+                    </div>
+                    <div class="club-stat">
+                        <span class="stat-num">{{ club.events }}</span>
+                        <span class="stat-lbl">Events</span>
+                    </div>
+                    <div class="club-stat">
+                        <span class="stat-num">{{ club.founded }}</span>
+                        <span class="stat-lbl">Founded</span>
+                    </div>
+                </div>
+                <button class="btn-join">Join Club</button>
+            </article>
+            }
+        </div>
+
+        @if (filteredClubs.length === 0) {
+        <div class="empty-state">
+            <span class="empty-icon">🏛️</span>
+            <h3>No clubs found</h3>
+            <p>There are no {{ selectedCategory }} clubs at the moment.</p>
+        </div>
+        }
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="cta-card">
+            <div>
+                <h2>Want to start your own club?</h2>
+                <p>Apply to create a new student organization and bring your idea to life.</p>
+            </div>
+            <a routerLink="/register" class="btn btn-primary btn-lg">Get Started</a>
+        </div>
+    </section>
+</div>

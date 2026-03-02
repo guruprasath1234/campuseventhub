@@ -1,0 +1,135 @@
+<div class="auth-root">
+    <div class="auth-container">
+        <!-- Left branding panel -->
+        <div class="auth-brand">
+            <div class="brand-content">
+                <div class="logo-circle">CE</div>
+                <h1>Join Campus Event Hub</h1>
+                <p class="brand-tagline">Create your account and start exploring campus events today.</p>
+                <div class="brand-features">
+                    <div class="brand-feature">
+                        <span class="feature-icon">🎓</span>
+                        <span>For students & college admins</span>
+                    </div>
+                    <div class="brand-feature">
+                        <span class="feature-icon">⚡</span>
+                        <span>Set up in under 2 minutes</span>
+                    </div>
+                    <div class="brand-feature">
+                        <span class="feature-icon">🔒</span>
+                        <span>Secure & role-based access</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right form panel -->
+        <div class="auth-form-panel">
+            <div class="form-header">
+                <h2>Create your account</h2>
+                <p>Fill in your details to get started</p>
+            </div>
+
+            @if (errorMessage) {
+            <div class="alert alert-error">
+                <span class="alert-icon">⚠️</span>
+                {{ errorMessage }}
+            </div>
+            }
+
+            @if (successMessage) {
+            <div class="alert alert-success">
+                <span class="alert-icon">✅</span>
+                {{ successMessage }}
+            </div>
+            }
+
+            <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">
+                <!-- Role selector -->
+                <div class="role-selector">
+                    <label class="role-label">I am a</label>
+                    <div class="role-toggle">
+                        <button type="button" class="role-btn" [class.active]="selectedRole === 'student'"
+                            (click)="selectRole('student')">
+                            <span class="role-icon">🎓</span> Student
+                        </button>
+                        <button type="button" class="role-btn" [class.active]="selectedRole === 'admin'"
+                            (click)="selectRole('admin')">
+                            <span class="role-icon">🏫</span> College Admin
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="name">Full name</label>
+                    <input id="name" type="text" formControlName="name" placeholder="John Doe"
+                        [class.input-error]="f['name'].touched && f['name'].invalid" />
+                    @if (f['name'].touched && f['name'].errors) {
+                    <span class="field-error">
+                        @if (f['name'].errors['required']) { Name is required. }
+                        @else if (f['name'].errors['minlength']) { Name must be at least 2 characters. }
+                    </span>
+                    }
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input id="email" type="email" formControlName="email" placeholder="you@college.edu"
+                        [class.input-error]="f['email'].touched && f['email'].invalid" />
+                    @if (f['email'].touched && f['email'].errors) {
+                    <span class="field-error">
+                        @if (f['email'].errors['required']) { Email is required. }
+                        @else if (f['email'].errors['email']) { Please enter a valid email. }
+                    </span>
+                    }
+                </div>
+
+                <div class="form-group">
+                    <label for="college">College / Institution</label>
+                    <input id="college" type="text" formControlName="college" placeholder="MIT, Stanford, etc."
+                        [class.input-error]="f['college'].touched && f['college'].invalid" />
+                    @if (f['college'].touched && f['college'].errors) {
+                    <span class="field-error">College name is required.</span>
+                    }
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input id="password" type="password" formControlName="password" placeholder="••••••••"
+                            [class.input-error]="f['password'].touched && f['password'].invalid" />
+                        @if (f['password'].touched && f['password'].errors) {
+                        <span class="field-error">
+                            @if (f['password'].errors['required']) { Required. }
+                            @else if (f['password'].errors['minlength']) { Min 6 characters. }
+                        </span>
+                        }
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm password</label>
+                        <input id="confirmPassword" type="password" formControlName="confirmPassword"
+                            placeholder="••••••••"
+                            [class.input-error]="f['confirmPassword'].touched && registerForm.hasError('passwordMismatch')" />
+                        @if (f['confirmPassword'].touched && registerForm.hasError('passwordMismatch')) {
+                        <span class="field-error">Passwords do not match.</span>
+                        }
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit" [disabled]="isLoading">
+                    @if (isLoading) {
+                    <span class="spinner"></span> Creating account…
+                    } @else {
+                    Create account
+                    }
+                </button>
+            </form>
+
+            <p class="auth-footer">
+                Already have an account?
+                <a routerLink="/login" class="auth-link">Sign in</a>
+            </p>
+        </div>
+    </div>
+</div>

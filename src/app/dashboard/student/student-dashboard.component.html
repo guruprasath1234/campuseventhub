@@ -1,0 +1,104 @@
+<div class="dashboard-root">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="logo-circle">CE</div>
+            <div class="brand-text">
+                <span class="brand-title">CampusEventHub</span>
+                <span class="brand-role">Student</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a class="nav-item active">
+                <span class="nav-icon">📊</span> Dashboard
+            </a>
+            <a class="nav-item">
+                <span class="nav-icon">📅</span> My Events
+            </a>
+            <a class="nav-item">
+                <span class="nav-icon">🏛️</span> Clubs
+            </a>
+            <a class="nav-item">
+                <span class="nav-icon">🔖</span> Bookmarks
+            </a>
+            <a class="nav-item">
+                <span class="nav-icon">👤</span> Profile
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="logout-btn" (click)="logout()">
+                <span class="nav-icon">🚪</span> Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content">
+        <!-- Top bar -->
+        <header class="topbar">
+            <div>
+                <h1 class="page-title">Dashboard</h1>
+                <p class="page-subtitle">Welcome back, {{ user?.name ?? 'Student' }} 👋</p>
+            </div>
+            <div class="topbar-right">
+                <div class="user-chip">
+                    <div class="avatar">{{ (user?.name ?? 'S').charAt(0) }}</div>
+                    <div class="user-info">
+                        <span class="user-name">{{ user?.name }}</span>
+                        <span class="user-college">{{ user?.college }}</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats row -->
+        <section class="stats-grid">
+            @for (stat of stats; track stat.label) {
+            <div class="stat-card">
+                <div class="stat-icon">{{ stat.icon }}</div>
+                <div class="stat-details">
+                    <span class="stat-value">{{ stat.value }}</span>
+                    <span class="stat-label">{{ stat.label }}</span>
+                    <span class="stat-trend">{{ stat.trend }}</span>
+                </div>
+            </div>
+            }
+        </section>
+
+        <!-- Content grid -->
+        <section class="content-grid">
+            <!-- Recent activity -->
+            <div class="card activity-card">
+                <h2 class="card-title">Recent Activity</h2>
+                <div class="activity-list">
+                    @for (item of recentActivity; track item.event) {
+                    <div class="activity-item">
+                        <span class="activity-icon">{{ item.icon }}</span>
+                        <div class="activity-details">
+                            <span class="activity-text">{{ item.action }} <strong>{{ item.event }}</strong></span>
+                            <span class="activity-time">{{ item.time }}</span>
+                        </div>
+                    </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Upcoming events -->
+            <div class="card upcoming-card">
+                <h2 class="card-title">Upcoming Events</h2>
+                <div class="upcoming-list">
+                    @for (event of upcomingEvents; track event.title) {
+                    <div class="upcoming-item">
+                        <div class="event-tag">{{ event.tag }}</div>
+                        <h3 class="event-title">{{ event.title }}</h3>
+                        <p class="event-meta">{{ event.date }} · {{ event.time }}</p>
+                        <button class="btn-small">View Details</button>
+                    </div>
+                    }
+                </div>
+            </div>
+        </section>
+    </main>
+</div>

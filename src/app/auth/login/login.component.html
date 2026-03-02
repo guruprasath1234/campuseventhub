@@ -1,0 +1,80 @@
+<div class="auth-root">
+    <div class="auth-container">
+        <!-- Left branding panel -->
+        <div class="auth-brand">
+            <div class="brand-content">
+                <div class="logo-circle">CE</div>
+                <h1>Campus Event Hub</h1>
+                <p class="brand-tagline">Discover, organize, and experience every campus event in one place.</p>
+                <div class="brand-features">
+                    <div class="brand-feature">
+                        <span class="feature-icon">🎯</span>
+                        <span>Instant event registrations</span>
+                    </div>
+                    <div class="brand-feature">
+                        <span class="feature-icon">🔔</span>
+                        <span>Smart reminders</span>
+                    </div>
+                    <div class="brand-feature">
+                        <span class="feature-icon">📊</span>
+                        <span>Club dashboards & analytics</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right form panel -->
+        <div class="auth-form-panel">
+            <div class="form-header">
+                <h2>Welcome back</h2>
+                <p>Sign in to your account to continue</p>
+            </div>
+
+            @if (errorMessage) {
+            <div class="alert alert-error">
+                <span class="alert-icon">⚠️</span>
+                {{ errorMessage }}
+            </div>
+            }
+
+            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input id="email" type="email" formControlName="email" placeholder="you@college.edu"
+                        [class.input-error]="f['email'].touched && f['email'].invalid" />
+                    @if (f['email'].touched && f['email'].errors) {
+                    <span class="field-error">
+                        @if (f['email'].errors['required']) { Email is required. }
+                        @else if (f['email'].errors['email']) { Please enter a valid email. }
+                    </span>
+                    }
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input id="password" type="password" formControlName="password" placeholder="••••••••"
+                        [class.input-error]="f['password'].touched && f['password'].invalid" />
+                    @if (f['password'].touched && f['password'].errors) {
+                    <span class="field-error">
+                        @if (f['password'].errors['required']) { Password is required. }
+                        @else if (f['password'].errors['minlength']) { Password must be at least 6 characters. }
+                    </span>
+                    }
+                </div>
+
+                <button type="submit" class="btn-submit" [disabled]="isLoading">
+                    @if (isLoading) {
+                    <span class="spinner"></span> Signing in…
+                    } @else {
+                    Sign in
+                    }
+                </button>
+            </form>
+
+            <p class="auth-footer">
+                Don't have an account?
+                <a routerLink="/register" class="auth-link">Create one now</a>
+            </p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,131 @@
+<div class="landing-root">
+  <!-- Top navigation -->
+  <header class="nav">
+    <div class="nav-left">
+      <div class="logo-circle">CE</div>
+      <div class="logo-text">
+        <span class="logo-title">Campus Event Hub</span>
+        <span class="logo-subtitle">Your events. One platform.</span>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a routerLink="/" class="nav-link">Home</a>
+      <a routerLink="/events" class="nav-link">Events</a>
+      <a routerLink="/clubs" class="nav-link">Clubs</a>
+      <a routerLink="/about" class="nav-link">About</a>
+    </nav>
+    <div class="nav-actions">
+      <a routerLink="/login" class="btn btn-ghost">Log in</a>
+      <a routerLink="/register" class="btn btn-primary">Sign up</a>
+    </div>
+  </header>
+
+  <!-- Hero section -->
+  <main class="hero">
+    <section class="hero-content">
+      <p class="eyebrow">Welcome, {{ name }} 👋</p>
+      <h1>{{ title }}</h1>
+      <p class="tagline">
+        {{ tagline }}
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn btn-primary hero-main-cta">
+          Explore upcoming events
+        </button>
+        <a routerLink="/register" class="btn btn-outline">
+          Create an event
+        </a>
+      </div>
+
+      <div class="hero-meta">
+        <div class="meta-chip">Instant registrations</div>
+        <div class="meta-chip">Smart reminders</div>
+        <div class="meta-chip">Club dashboards</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card" *ngFor="let stat of stats">
+          <div class="stat-value">{{ stat.value }}</div>
+          <div class="stat-label">{{ stat.label }}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right side illustration / events preview -->
+    <section class="hero-panel">
+      <div class="panel-header">
+        <span class="pill pill-live">Live now</span>
+        <span class="panel-title">Upcoming events</span>
+      </div>
+
+      <div class="event-list">
+        <article class="event-card" *ngFor="let event of upcomingEvents">
+          <div class="event-tag">{{ event.tag }}</div>
+          <h3 class="event-title">{{ event.title }}</h3>
+          <p class="event-meta">
+            <span>{{ event.date }}</span> ·
+            <span>{{ event.time }}</span>
+          </p>
+          <p class="event-location">{{ event.location }}</p>
+          <button class="btn btn-small btn-ghost">
+            View details
+          </button>
+        </article>
+      </div>
+
+      <div class="categories">
+        <span class="categories-label">Browse by category</span>
+        <div class="category-chip" *ngFor="let category of categories">
+          {{ category }}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Secondary section -->
+  <section class="feature-section">
+    <h2>Why students love Campus Event Hub</h2>
+    <p class="feature-subtitle">
+      Built for busy students, organizers, and faculty who want every event to be a full house.
+    </p>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>Stay in the loop</h3>
+        <p>
+          Get personalized feeds and reminders so you never miss a hackathon, cultural night,
+          or guest lecture again.
+        </p>
+      </div>
+      <div class="feature-card">
+        <h3>One-click registrations</h3>
+        <p>
+          Register for events in seconds, track your RSVPs, and get QR-based check-in at the venue.
+        </p>
+      </div>
+      <div class="feature-card">
+        <h3>Powerful for organizers</h3>
+        <p>
+          Manage attendee lists, send announcements, and get insights into engagement across campus.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to action -->
+  <section class="cta-section">
+    <div class="cta-card">
+      <div>
+        <h2>Ready to host your next big event?</h2>
+        <p>
+          Create your organizer profile and publish your first event in under 5 minutes.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a routerLink="/register" class="btn btn-primary">Get started now</a>
+        <a routerLink="/login" class="btn btn-outline">Talk to our team</a>
+      </div>
+    </div>
+  </section>
+</div>

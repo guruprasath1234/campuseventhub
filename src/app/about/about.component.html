@@ -1,0 +1,122 @@
+<div class="about-root">
+    <!-- Navigation -->
+    <header class="nav">
+        <div class="nav-left">
+            <div class="logo-circle">CE</div>
+            <div class="logo-text">
+                <span class="logo-title">Campus Event Hub</span>
+                <span class="logo-subtitle">Your events. One platform.</span>
+            </div>
+        </div>
+        <nav class="nav-links">
+            <a routerLink="/" class="nav-link">Home</a>
+            <a routerLink="/events" class="nav-link">Events</a>
+            <a routerLink="/clubs" class="nav-link">Clubs</a>
+            <a routerLink="/about" class="nav-link active">About</a>
+        </nav>
+        <div class="nav-actions">
+            <a routerLink="/login" class="btn btn-ghost">Log in</a>
+            <a routerLink="/register" class="btn btn-primary">Sign up</a>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="about-hero">
+        <span class="hero-badge">🏫 About Us</span>
+        <h1>Making Campus Life <span class="gradient-text">Unforgettable</span></h1>
+        <p class="hero-subtitle">
+            CampusEventHub is the all-in-one platform that helps students discover events,
+            join clubs, and stay connected with everything happening on campus.
+        </p>
+    </section>
+
+    <!-- Mission -->
+    <section class="mission-section">
+        <div class="mission-grid">
+            <div class="mission-card">
+                <span class="mission-icon">🎯</span>
+                <h3>Our Mission</h3>
+                <p>To ensure every student has easy access to campus events, clubs, and communities — making sure no one
+                    misses out on the college experience.</p>
+            </div>
+            <div class="mission-card">
+                <span class="mission-icon">👁️</span>
+                <h3>Our Vision</h3>
+                <p>To become the go-to platform for campus engagement across every college in the country, powered by
+                    technology and community.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values -->
+    <section class="values-section">
+        <h2 class="section-title">What We Stand For</h2>
+        <div class="values-grid">
+            @for (val of values; track val.title) {
+            <div class="value-card">
+                <span class="value-icon">{{ val.icon }}</span>
+                <h3>{{ val.title }}</h3>
+                <p>{{ val.description }}</p>
+            </div>
+            }
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="timeline-section">
+        <h2 class="section-title">Our Journey</h2>
+        <div class="timeline">
+            @for (m of milestones; track m.year) {
+            <div class="timeline-item">
+                <div class="timeline-marker">
+                    <span class="timeline-year">{{ m.year }}</span>
+                </div>
+                <div class="timeline-content">
+                    <h3>{{ m.title }}</h3>
+                    <p>{{ m.description }}</p>
+                </div>
+            </div>
+            }
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section class="team-section">
+        <h2 class="section-title">Meet the Team</h2>
+        <div class="team-grid">
+            @for (member of teamMembers; track member.name) {
+            <div class="team-card">
+                <div class="team-avatar">{{ member.icon }}</div>
+                <h3>{{ member.name }}</h3>
+                <span class="team-role">{{ member.role }}</span>
+                <p class="team-bio">{{ member.bio }}</p>
+            </div>
+            }
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="cta-card">
+            <div>
+                <h2>Ready to get involved?</h2>
+                <p>Join CampusEventHub and never miss what's happening on campus.</p>
+            </div>
+            <div class="cta-actions">
+                <a routerLink="/register" class="btn btn-primary btn-lg">Sign Up Free</a>
+                <a routerLink="/events" class="btn btn-outline btn-lg">Browse Events</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo-circle footer-logo">CE</div>
+                <span>CampusEventHub</span>
+            </div>
+            <p class="footer-copy">© 2026 CampusEventHub. Built with ❤️ for students everywhere.</p>
+        </div>
+    </footer>
+</div>

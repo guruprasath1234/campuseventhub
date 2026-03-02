@@ -1,0 +1,114 @@
+<div class="events-root">
+    <!-- Navigation -->
+    <header class="nav">
+        <div class="nav-left">
+            <div class="logo-circle">CE</div>
+            <div class="logo-text">
+                <span class="logo-title">Campus Event Hub</span>
+                <span class="logo-subtitle">Your events. One platform.</span>
+            </div>
+        </div>
+        <nav class="nav-links">
+            <a routerLink="/" class="nav-link">Home</a>
+            <a routerLink="/events" class="nav-link active">Events</a>
+            <a routerLink="/clubs" class="nav-link">Clubs</a>
+            <a routerLink="/about" class="nav-link">About</a>
+        </nav>
+        <div class="nav-actions">
+            <a routerLink="/login" class="btn btn-ghost">Log in</a>
+            <a routerLink="/register" class="btn btn-primary">Sign up</a>
+        </div>
+    </header>
+
+    <!-- Hero banner -->
+    <section class="events-hero">
+        <div class="hero-overlay">
+            <h1>Discover Campus Events</h1>
+            <p class="hero-subtitle">Browse, register, and never miss what's happening on campus</p>
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="text" placeholder="Search events, clubs, or categories..." class="search-input" />
+            </div>
+        </div>
+    </section>
+
+    <!-- Category filters -->
+    <section class="categories-section">
+        <div class="categories-row">
+            @for (cat of categories; track cat) {
+            <button class="category-pill" [class.active]="selectedCategory === cat" (click)="selectCategory(cat)">
+                {{ cat }}
+            </button>
+            }
+        </div>
+    </section>
+
+    <!-- Featured events carousel -->
+    @if (selectedCategory === 'All') {
+    <section class="featured-section">
+        <h2 class="section-title">🔥 Featured Events</h2>
+        <div class="featured-grid">
+            @for (event of featuredEvents; track event.title) {
+            <div class="featured-card">
+                <div class="featured-badge">Featured</div>
+                <div class="featured-icon">{{ event.image }}</div>
+                <div class="featured-content">
+                    <span class="event-tag">{{ event.tag }}</span>
+                    <h3>{{ event.title }}</h3>
+                    <p class="event-description">{{ event.description }}</p>
+                    <div class="event-info">
+                        <span>📅 {{ event.date }}</span>
+                        <span>⏰ {{ event.time }}</span>
+                    </div>
+                    <div class="event-info">
+                        <span>📍 {{ event.location }}</span>
+                        <span>👥 {{ event.attendees }} attending</span>
+                    </div>
+                    <button class="btn btn-primary btn-register">Register Now</button>
+                </div>
+            </div>
+            }
+        </div>
+    </section>
+    }
+
+    <!-- All events grid -->
+    <section class="all-events-section">
+        <div class="section-header">
+            <h2 class="section-title">
+                @if (selectedCategory === 'All') { 📋 All Events } @else { {{ selectedCategory }} Events }
+            </h2>
+            <span class="event-count">{{ filteredEvents.length }} events</span>
+        </div>
+
+        <div class="events-grid">
+            @for (event of filteredEvents; track event.title) {
+            <article class="event-card">
+                <div class="card-header">
+                    <div class="card-icon">{{ event.image }}</div>
+                    <span class="event-tag">{{ event.tag }}</span>
+                </div>
+                <h3 class="card-title">{{ event.title }}</h3>
+                <p class="card-description">{{ event.description }}</p>
+                <div class="card-meta">
+                    <div class="meta-item"><span class="meta-icon">📅</span> {{ event.date }}</div>
+                    <div class="meta-item"><span class="meta-icon">⏰</span> {{ event.time }}</div>
+                    <div class="meta-item"><span class="meta-icon">📍</span> {{ event.location }}</div>
+                </div>
+                <div class="card-footer">
+                    <span class="attendees">👥 {{ event.attendees }} attending</span>
+                    <button class="btn btn-small btn-outline">View Details</button>
+                </div>
+            </article>
+            }
+        </div>
+
+        @if (filteredEvents.length === 0) {
+        <div class="empty-state">
+            <span class="empty-icon">📭</span>
+            <h3>No events found</h3>
+            <p>There are no {{ selectedCategory }} events at the moment. Check back later!</p>
+        </div>
+        }
+    </section>
+</div>
